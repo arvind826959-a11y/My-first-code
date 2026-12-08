@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware Store - Saman ki Jankari</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f4f6f9; color: #333; padding: 15px; }
+        header { background: #1e3a8a; color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+        header h1 { font-size: 24px; margin-bottom: 5px; }
+        .search-box { width: 100%; max-width: 600px; margin: 0 auto 20px auto; display: block; padding: 12px 15px; font-size: 16px; border: 2px solid #1e3a8a; border-radius: 8px; outline: none; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; max-width: 1200px; margin: auto; }
+        .card { background: white; border-radius: 10px; padding: 18px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); border-top: 5px solid #2563eb; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-3px); }
+        .card h2 { font-size: 20px; color: #1e3a8a; margin-bottom: 8px; }
+        .badge { display: inline-block; padding: 4px 10px; font-size: 12px; font-weight: bold; border-radius: 5px; margin-bottom: 10px; }
+        .loha { background: #e2e8f0; color: #1e293b; }
+        .plastic { background: #dbeafe; color: #1d4ed8; }
+        .details p { margin: 6px 0; font-size: 15px; }
+        .price { font-size: 20px; font-weight: bold; color: #16a34a; margin-top: 10px; }
+        .rating { color: #f59e0b; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🛠️ Sharma Hardware Store</h1>
+        <p>Sabhi Hardware Saman ki Rate aur Jankari</p>
+    </header>
+
+    <input type="text" id="searchInput" class="search-box" onkeyup="searchItems()" placeholder="Saman ka naam, company ya loha/plastic likh kar dhundhein...">
+
+    <div class="grid" id="productList">
+        <!-- Item 1 -->
+        <div class="card">
+            <h2>Water Pipe (CPVC)</h2>
+            <span class="badge plastic">Material: Plastic</span>
+            <div class="details">
+                <p><strong>Company:</strong> Astral</p>
+                <p><strong>Size:</strong> 1 Inch (10 Feet)</p>
+                <p><strong>Guarantee:</strong> 10 Saal</p>
+                <p><strong>Rating:</strong> <span class="rating">★★★★☆ (4.5/5)</span></p>
+                <p class="price">₹ 450</p>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="card">
+            <h2>Door Lock (Taala)</h2>
+            <span class="badge loha">Material: Loha (Steel)</span>
+            <div class="details">
+                <p><strong>Company:</strong> Godrej</p>
+                <p><strong>Size:</strong> 65 mm</p>
+                <p><strong>Guarantee:</strong> 5 Saal</p>
+                <p><strong>Rating:</strong> <span class="rating">★★★★★ (4.9/5)</span></p>
+                <p class="price">₹ 680</p>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="card">
+            <h2>Water Tank</h2>
+            <span class="badge plastic">Material: Plastic (3 Layer)</span>
+            <div class="details">
+                <p><strong>Company:</strong> Sintex</p>
+                <p><strong>Size:</strong> 1000 Litre</p>
+                <p><strong>Guarantee:</strong> 15 Saal</p>
+                <p><strong>Rating:</strong> <span class="rating">★★★★★ (4.8/5)</span></p>
+                <p class="price">₹ 5,200</p>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="card">
+            <h2>Hammer (Hathoda)</h2>
+            <span class="badge loha">Material: Loha (Iron)</span>
+            <div class="details">
+                <p><strong>Company:</strong> Taparia</p>
+                <p><strong>Size:</strong> 500 Gram</p>
+                <p><strong>Guarantee:</strong> 2 Saal</p>
+                <p><strong>Rating:</strong> <span class="rating">★★★★☆ (4.6/5)</span></p>
+                <p class="price">₹ 280</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function searchItems() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let text = cards[i].innerText.toLowerCase();
+                cards[i].style.display = text.includes(input) ? "" : "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
